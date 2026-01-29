@@ -1,0 +1,21 @@
+ID,Endereço,Preço,Quartos,Banheiros,Metragem,Tipo
+1,"Rua da Praia, 404, Porto Alegre, RS",892331,1,1,225,Loft
+2,"Alameda Santos, 101, Belo Horizonte, MG",1494586,4,2,250,Apartamento
+3,"Rua do Comércio, 606, Recife, PE",877510,2,2,76,Casa
+4,"Avenida Atlântica, 505, Rio de Janeiro, RJ",1758354,1,4,92,Apartamento
+5,"Avenida Brasil, 456, Rio de Janeiro, RJ",1763229,3,4,76,Loft
+6,"Rua das Flores, 123, São Paulo, SP",1692027,5,4,98,Loft
+7,"Avenida Brasil, 456, Rio de Janeiro, RJ",1862013,1,5,218,Cobertura
+8,"Rua da Praia, 404, Porto Alegre, RS",1883076,1,2,150,Studio
+9,"Praça da Sé, 789, Salvador, BA",1434074,4,3,161,Studio
+10,"Avenida Central, 707, Fortaleza, CE",1729975,3,3,266,Loft
+11,"Alameda Santos, 101, Belo Horizonte, MG",881821,1,2,200,Apartamento
+12,"Rua do Comércio, 606, Recife, PE",661481,2,3,142,Studio
+13,"Rua das Flores, 123, São Paulo, SP",1758066,2,2,175,Casa
+14,"Avenida Atlântica, 505, Rio de Janeiro, RJ",751943,2,3,172,Studio
+15,"Avenida Central, 707, Fortaleza, CE",1650796,1,1,117,Studio
+16,"Rua da Praia, 404, Porto Alegre, RS",365797,1,4,66,Loft
+17,"Rua XV de Novembro, 202, Curitiba, PR",414591,4,5,175,Apartamento
+18,"Avenida Paulista, 303, São Paulo, SP",585635,5,2,56,Apartamento
+19,"Rua da Praia, 404, Porto Alegre, RS",1626266,5,1,91,Casa
+20,"Avenida Central, 707, Fortaleza, CE",731225,3,2,80,Casa
