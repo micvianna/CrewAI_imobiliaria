@@ -243,4 +243,4 @@ Se encontrar algum bug, abra uma [Issue](https://github.com/seu-usuario/CrewAI_i
 
 ---
 
-**Desenvolvido com ❤️ usando CrewAI**
+**Desenvolvido por Micvianna com ❤️ usando CrewAI**
