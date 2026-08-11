@@ -1,246 +1,103 @@
-# 🏠 CrewAI Imobiliária - Sistema de Recomendação de Imóveis
+# CrewAI Imobiliária
 
-Um sistema inteligente de recomendação de imóveis desenvolvido com **CrewAI** que utiliza múltiplos agentes especializados para análise, pesquisa e recomendação de propriedades com base em tendências de mercado e análise financeira.
+Laboratório educacional de recomendação imobiliária multiagente com CrewAI, LangChain e ChromaDB. O projeto usa somente uma pequena base sintética gerada localmente; não representa anúncios, preços ou recomendações reais.
 
-## 🎯 Objetivo
+## Classificação
 
-Automatizar o processo de recomendação de imóveis através de uma equipe de agentes inteligentes que:
-- Busca imóveis no banco de dados
-- Analisa tendências do mercado imobiliário
-- Pesquisa notícias relevantes
-- Calcula opções de financiamento
-- Gera relatórios detalhados com recomendações
+Este é um **protótipo técnico**, não um sistema produtivo. Ele demonstra composição de agentes, ferramentas CrewAI e passagem de contexto entre tarefas.
 
-## 🛠️ Tecnologias Utilizadas
+Não use as saídas para decisões imobiliárias, financeiras ou de investimento.
 
-- **[CrewAI](https://www.crewai.com/)** - Framework para orquestração de agentes IA
-- **[OpenAI GPT-3.5-turbo](https://openai.com/)** - Modelo de linguagem para agentes
-- **[ChromaDB](https://www.trychroma.com/)** - Banco de dados vetorial para armazenamento de imóveis
-- **[Pandas](https://pandas.pydata.org/)** - Análise e manipulação de dados
-- **[LangChain](https://www.langchain.com/)** - Framework para construção de ferramentas
-- **[DuckDuckGo](https://duckduckgo.com/)** - Pesquisa web
-- **Python 3.x** - Linguagem principal
+## Implementação
 
-## 📋 Estrutura do Projeto
+O notebook `recomendacoes_imoveis.ipynb` define cinco agentes:
 
+1. **Corretor de imóveis** — consulta a base sintética no ChromaDB.
+2. **Analista de mercado** — consulta tendências fixas de demonstração.
+3. **Analista de notícias** — pode pesquisar notícias públicas via DuckDuckGo.
+4. **Consultor financeiro** — organiza informações necessárias para cenários hipotéticos; não calcula crédito real.
+5. **Redator** — sintetiza o contexto anterior e explicita as limitações.
+
+As tarefas usam `Process.sequential` e possuem agentes explicitamente atribuídos.
+
+## Dados
+
+- `imoveis.py` gera registros fictícios com `Faker` e `random`.
+- `files/imoveis.csv` contém a base sintética versionada usada pelo notebook.
+- O notebook carrega os registros em uma collection ChromaDB efêmera.
+- O embedding lexical é determinístico e existe somente para a demonstração; não é um modelo semântico de produção.
+
+A collection é recriada em memória em cada sessão. Nenhum banco Chroma local precisa ser versionado.
+
+## Stack validada estruturalmente
+
+- Python 3.12
+- CrewAI 0.102.0
+- ChromaDB 0.5.23
+- LangChain Community 0.3.17
+- LangChain OpenAI 0.2.14
+- Pandas 2.2.3
+- Jupyter 1.1.1
+
+As dependências diretas estão fixadas em `requirements.txt`; dependências transitivas são resolvidas pelo instalador.
+
+## Instalação
+
+```bash
+git clone https://github.com/micvianna/CrewAI_imobiliaria.git
+cd CrewAI_imobiliaria
+
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
 ```
-CrewAI_imobiliaria/
-├── imoveis.py                      # Script para gerar dados fictícios de imóveis
-├── recomendacoes_imoveis.ipynb     # Notebook principal com lógica dos agentes
-├── requirements.txt                # Dependências do projeto
-├── files/
-│   └── imoveis.csv                 # Base de dados de imóveis em CSV
-├── db/
-│   └── chroma.sqlite3              # Banco de dados ChromaDB persistente
-└── README.md                       # Este arquivo
+
+Preencha localmente:
+
+```env
+OPENAI_API_KEY=
+OPENAI_MODEL=
 ```
 
-## 🤖 Agentes do Sistema
+Escolha em `OPENAI_MODEL` um modelo disponível na conta utilizada. O repositório não fixa nem garante a disponibilidade de um modelo externo.
 
-### 1. **Corretor de Imóveis** 👨‍💼
-- **Objetivo**: Obter preferências do cliente e buscar imóveis compatíveis
-- **Ferramentas**: CSVSearchTool, ChromaDB
-- **Responsabilidades**: Busca e filtragem de propriedades
+## Execução
 
-### 2. **Analista de Mercado** 📊
-- **Objetivo**: Analisar tendências e dinâmica do mercado imobiliário
-- **Ferramentas**: Tendência de Preços
-- **Responsabilidades**: Análise de mercado e previsões
+Opcionalmente, regenere a massa sintética:
 
-### 3. **Analista de Notícias** 📰
-- **Objetivo**: Pesquisar notícias sobre o setor imobiliário
-- **Ferramentas**: DuckDuckGo Search
-- **Responsabilidades**: Coleta de informações de mercado
-
-### 4. **Consultor Financeiro** 💰
-- **Objetivo**: Calcular opções de financiamento e viabilidade financeira
-- **Ferramentas**: Cálculos financeiros
-- **Responsabilidades**: Análise de custos e financiamento
-
-### 5. **Redator** ✍️
-- **Objetivo**: Gerar relatórios finais com recomendações
-- **Ferramentas**: Integração com demais agentes
-- **Responsabilidades**: Síntese e comunicação
-
-## 🚀 Como Usar
-
-### Pré-requisitos
-
-- Python 3.8+
-- Chave de API do OpenAI
-- Acesso à internet (para DuckDuckGo Search)
-
-### Instalação
-
-1. **Clone o repositório**
-   ```bash
-   git clone https://github.com/seu-usuario/CrewAI_imobiliaria.git
-   cd CrewAI_imobiliaria
-   ```
-
-2. **Crie um ambiente virtual** (opcional, mas recomendado)
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Linux/Mac
-   # ou
-   venv\Scripts\activate  # Windows
-   ```
-
-3. **Instale as dependências**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configure as variáveis de ambiente**
-   
-   Crie um arquivo `.env` na raiz do projeto:
-   ```env
-   OPENAI_API_KEY=sua_chave_aqui
-   ```
-
-### Execução
-
-#### 1. Gerar dados de teste
 ```bash
 python imoveis.py
 ```
-Isso criará um arquivo `files/imoveis.csv` com 20 imóveis fictícios.
 
-#### 2. Executar o notebook
-Abra e execute o notebook `recomendacoes_imoveis.ipynb`:
+Esse comando sobrescreve `files/imoveis.csv` com novos registros aleatórios fictícios.
+
+Abra o notebook:
+
 ```bash
 jupyter notebook recomendacoes_imoveis.ipynb
 ```
 
-Ou no VS Code, abra o notebook e execute as células na sequência.
+Execute as células em ordem. A última célula chama `crew.kickoff`, pode consumir uma API paga e pode acionar pesquisa na internet. As células anteriores permitem carregar os dados, construir as ferramentas e validar a estrutura da Crew sem executar o fluxo externo.
 
-## 📊 Fluxo de Funcionamento
+## Segurança
 
-```
-1. Carregamento de Dados (CSV → ChromaDB)
-                ↓
-2. Inicialização dos Agentes
-                ↓
-3. Definição das Tasks
-                ↓
-4. Execução da Crew (Processo Sequencial)
-                ├─ Corretor busca imóveis
-                ├─ Analista pesquisa mercado
-                ├─ Analista coleta notícias
-                ├─ Consultor calcula financiamento
-                └─ Redator gera relatório
-                ↓
-5. Saída: Relatório com Recomendações
-```
+- `.env` é ignorado; `.env.example` contém somente campos vazios.
+- Nenhuma chave foi versionada no estado atual ou histórico auditado.
+- Bancos locais, caches, logs e checkpoints Jupyter são ignorados.
+- Outputs do notebook foram removidos para não publicar respostas antigas, erros ou dados de execução.
 
-## 🔧 Customização
+## Histórico do `KeyError: '_type'`
 
-### Adicionar novos agentes
-Edite `recomendacoes_imoveis.ipynb` e adicione um novo agente:
-```python
-novo_agente = Agent(
-    role="Seu Rol",
-    goal="Seu Objetivo",
-    backstory="Sua Descrição",
-    tools=[],
-    llm=llm
-)
-```
+A versão anterior do notebook tinha um output salvo com `KeyError: '_type'` ao abrir/criar uma collection Chroma persistida. Uma collection nova com ChromaDB 0.5.23 foi criada com sucesso durante a investigação. Como o diretório `db/` que produziu o erro antigo não foi versionado, a causa exata daquele estado persistido não pode ser reproduzida.
 
-### Adicionar novas ferramentas
-```python
-def minha_ferramenta():
-    """Descrição da ferramenta"""
-    pass
+O notebook atual evita esse estado externo usando `EphemeralClient` e carga idempotente com `upsert`.
 
-ferramenta = Tool(
-    name="Nome",
-    func=minha_ferramenta,
-    description="Descrição detalhada"
-)
-```
+## Limitações conhecidas
 
-### Modificar dados de teste
-Edite o arquivo `imoveis.py` para:
-- Adicionar mais endereços
-- Alterar faixa de preços
-- Adicionar mais tipos de imóveis
-- Aumentar número de registros
-
-## 📦 Dependências Principais
-
-Veja `requirements.txt` para a lista completa. Destacamos:
-
-```
-crewai>=0.x.x
-chromadb>=0.5.x
-pandas>=2.0.x
-langchain>=0.x.x
-langchain-community>=0.x.x
-langchain-openai>=0.x.x
-openai>=1.x.x
-python-dotenv>=1.0.x
-```
-
-## 🗄️ Banco de Dados ChromaDB
-
-O projeto utiliza ChromaDB para armazenamento persistente de imóveis:
-
-- **Localização**: `./db/chroma.sqlite3`
-- **Collection**: `imoveis`
-- **Tipo**: Vector Database (índices de busca semântica)
-
-Para resetar o banco:
-```bash
-rm -rf db/  # Linux/Mac
-rmdir /s db  # Windows
-```
-
-## 🔐 Segurança
-
-⚠️ **Importante**: Nunca commite sua chave da API do OpenAI!
-
-- Use arquivo `.env` para armazenar credenciais
-- Adicione `.env` ao `.gitignore`
-- Configure apenas em variáveis de ambiente seguras
-
-## 🤝 Contribuindo
-
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📝 Licença
-
-Este projeto está licenciado sob a MIT License - veja o arquivo LICENSE para detalhes.
-
-## 👨‍💻 Autor
-
-Desenvolvido como projeto educacional para explorar as capacidades do CrewAI e orquestração de agentes IA.
-
-## 📚 Referências
-
-- [Documentação CrewAI](https://docs.crewai.com/)
-- [OpenAI API Reference](https://platform.openai.com/docs/)
-- [ChromaDB Documentation](https://docs.trychroma.com/)
-- [LangChain Documentation](https://python.langchain.com/)
-
-## 💡 Ideias Futuras
-
-- [ ] Interface web com Streamlit/FastAPI
-- [ ] Integração com APIs reais de imobiliárias
-- [ ] Machine Learning para previsão de preços
-- [ ] Sistema de alertas para novas propriedades
-- [ ] Dashboard com visualizações de dados
-- [ ] Suporte a múltiplos modelos de IA
-- [ ] Cache inteligente de resultados
-
-## 🐛 Reportar Problemas
-
-Se encontrar algum bug, abra uma [Issue](https://github.com/seu-usuario/CrewAI_imobiliaria/issues) no repositório.
-
----
-
-**Desenvolvido por Micvianna com ❤️ usando CrewAI**
+- A execução completa depende de credencial e modelo externos e não foi declarada como aprovada.
+- A busca de notícias depende de rede e de um serviço público sujeito a mudanças.
+- Tendências e imóveis são sintéticos.
+- O agente financeiro não consulta taxas nem sistemas de crédito.
+- O projeto ainda não possui suíte de testes automatizados nem CI.

@@ -1,77 +1,32 @@
-git# Ambiente e Variáveis de Ambiente
+# Variáveis locais
 .env
 .env.local
 .env.*.local
 
-# Ambiente Virtual
+# Ambientes Python
+.venv/
 venv/
-ENV/
 env/
-.venv
-
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
 
-# IDE
+# Jupyter e IDE
+.ipynb_checkpoints/
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-.DS_Store
-Thumbs.db
 
-# Jupyter Notebook
-.ipynb_checkpoints/
-*.ipynb_checkpoints
-
-# Dados e Banco de Dados
+# Bancos, caches, logs e temporários
 db/
 *.sqlite
 *.sqlite3
 *.db
-
-# CSV gerados (mantém apenas se necessário)
-# files/imoveis.csv
-
-# Cache
 .cache/
 .pytest_cache/
 .mypy_cache/
-
-# Logs
 *.log
-logs/
-
-# Arquivos Temporários
-.tmp/
 *.tmp
-temp/
 
-# Sistema Operacional
+# Sistema operacional
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
+Thumbs.db
